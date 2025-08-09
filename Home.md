@@ -52,10 +52,10 @@ Mit `projectnew` lassen sich innerhalb weniger Sekunden **neue Projekte mit Vorl
 ---
 
 ## 👥 Mitwirkende
-
-- Rusmir Omerovic – Automatisierung & Testing  
+  
 - Michael Weber – Projektleitung 
-- Niklas Theiler – Systemarchitektur
+- Niklas Theiler - Systemarchitektur
+- Rusmir Omerovic – Automatisierung & Testing
 
 ---
 
