@@ -19,3 +19,11 @@ Dieses Kapitel beschreibt die Installation und Einrichtung der **se-tools** für
 ```bash
 git clone https://github.com/RusmirOmerovic/se-tools.git
 cd se-tools
+```
+
+### 2️⃣ Ausführungsrechte setzen
+```bash
+chmod +x *.sh
+```
+Damit werden alle Skripte in **se-tools** ausführbar. 
+
