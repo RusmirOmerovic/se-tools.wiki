@@ -159,3 +159,6 @@ chmod +x meinbefehl.sh
 💡 **Tipp:**  
 - Halte Skripte **modular**, um sie leicht warten zu können.  
 - Nutze Funktionen in Bash, um wiederkehrende Code-Teile zu vermeiden.
+
+---
+weiter mit [Integration](03_Integration)
