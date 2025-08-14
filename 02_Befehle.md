@@ -161,4 +161,4 @@ chmod +x meinbefehl.sh
 - Nutze Funktionen in Bash, um wiederkehrende Code-Teile zu vermeiden.
 
 ---
-weiter mit [Integration](03_Integration)
+-> weiter mit [Integration](03_Integration)
