@@ -135,7 +135,7 @@ chmod +x *.sh   # falls neue Skripte hinzugekommen sind
 
 ## 10) Nächste Schritte
 
-- Lies **[Tools im Detail](Befehlsübersicht)** für die komplette Befehlsreferenz:
+- Lies **[Tools im Detail](02_Befehle)** für die komplette Befehlsreferenz:
   - `newproject` – erstellt lokales/remote Repo + Initialkonfiguration
   - `projectnew` – wie `newproject`, zusätzlich mit Metadaten/Automatisierung
   - `pushrepo` – commit & push in einem Rutsch
