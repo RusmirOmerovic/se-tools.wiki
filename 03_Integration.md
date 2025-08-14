@@ -107,4 +107,4 @@ on:
 
 ---
 
-➡ Weiter zu **[Troubleshooting & FAQ](Troubleshooting)**
+➡ Weiter zu **[Sicherheitsfeatures](04_Sicherheit)**
