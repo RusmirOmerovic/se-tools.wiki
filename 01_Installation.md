@@ -1,111 +1,132 @@
 # 🔧 Installation & Setup
 
-**se-tools** ist ein Satz von **Bash-Skripten**, die wiederkehrende Aufgaben automatisieren (z. B. neues Repo anlegen, pushen, Branches mergen, Repos löschen).  
-Diese Anleitung bringt dich in <5 Minuten startklar.
+**se-tools** ist ein Satz von **Bash-Skripten**, die wiederkehrende Aufgaben automatisieren (z. B. neues Repo anlegen, pushen, Branches mergen, Repos löschen, Projekte in Supabase eintragen).  
+Mit dieser Anleitung bist du in <10 Minuten einsatzbereit.
 
 ---
 
 ## ✅ Voraussetzungen
 
-- **Git** installiert (`git --version`)
-- **macOS / Linux** Shell (zsh/bash). Unter Windows: WSL2 empfohlen.
-- GitHub-Account + **personal access token** (für private Repos/Automatisierung)
-- Optional (empfohlen): **GitHub CLI `gh`** für vereinfachte Auth
+- **Git** installiert (`git --version`)  
+- **GitHub CLI (`gh`)** installiert (`gh --version`)  
+- **VS Code** (empfohlen, inkl. `code`-Befehl im PATH)  
+- **GitHub Account** + Token (Scopes: `repo`, `workflow`, `delete_repo`)  
 
-> 💡 Tipp: Richte Git-Benutzerdaten einmalig ein:
-```bash
-git config --global user.name  "Dein Name"
-git config --global user.email "dein@mail.tld"
-```
+> 💡 Unter **Windows**: Git Bash oder WSL2 nutzen.  
 
 ---
 
-## 1) Repository klonen
+## 1) Repository klonen & vorbereiten
 
 ```bash
 git clone https://github.com/RusmirOmerovic/se-tools.git
 cd se-tools
+chmod +x ./*
 ```
 
 ---
 
-## 2) Ausführungsrechte setzen
+## 2) Globale Nutzung aktivieren
+
+Damit du `newproject`, `deleterepo` usw. von überall ausführen kannst:
 
 ```bash
-chmod +x *.sh
+echo 'export PATH="$HOME/se-tools:$PATH"' >> ~/.zshrc   # macOS/Linux
+source ~/.zshrc
 ```
 
----
-
-## 3) (Optional) Globale Nutzung aktivieren
-
-So kannst du die Befehle **von überall** ausführen:
+Unter **Windows (Git Bash)**:  
 
 ```bash
-# z. B. in ~/.zshrc oder ~/.bashrc einfügen:
-export PATH="$PATH:/ABSOLUTER/PFAD/zu/se-tools"
-
-# Konfiguration neu laden:
-source ~/.zshrc   # oder: source ~/.bashrc
+echo 'export PATH="$HOME/se-tools:$PATH"' >> ~/.bashrc
+source ~/.bashrc
 ```
-
-> ✅ Test: `echo $PATH` – prüfe, ob dein se-tools Pfad enthalten ist.
 
 ---
 
-## 4) (Optional) Umgebungsvariablen (.env)
+## 3) Git konfigurieren
 
-Einige Skripte (z. B. `projectnew`) können Zusatzinfos brauchen, die du zentral ablegst.  
-Lege **.env** im se-tools Ordner an (wird von deinen Skripten gelesen, falls vorgesehen):
-
-```env
-# Beispiel-Variablen (nur falls von deinen Skripten genutzt)
-GITHUB_USERNAME=dein-github-name
-GITHUB_TOKEN=ghp_xxx            # Token mit passenden Rechten (repo)
-EMAIL=student@example.com       # Wird z. B. für Metadaten genutzt
-SUPABASE_URL=https://...        # Nur falls relevant für deine Workflows
-SUPABASE_SERVICE_ROLE=...       # Nur falls relevant
+```bash
+git config --global user.name  "Dein Name"
+git config --global user.email "dein@mail.tld"
+git config --global init.defaultBranch main
+git config --global pull.rebase false
 ```
-
-> 🔐 **Sicherheit:** .env niemals committen. Halte Tokens strikt privat.
 
 ---
 
-## 5) GitHub-Authentifizierung (falls benötigt)
+## 4) GitHub-Login & Token
 
-**Variante A – GitHub CLI (empfohlen):**
+👉 Mit GitHub CLI einloggen:  
+
 ```bash
 gh auth login
-# GitHub.com → HTTPS → Browser-Login folgen
+# GitHub.com → HTTPS → Login mit Browser
+gh auth status
 ```
 
-**Variante B – ohne gh:**  
-Erstelle einen **Personal Access Token** (classic oder fine-grained) mit **repo**-Rechten und speichere ihn als `GITHUB_TOKEN` in deiner `.env` oder nutze ihn interaktiv, wenn ein Skript danach fragt.
+Beim **ersten Start von `newproject`** wird ein **Token abgefragt**  
+und sicher gespeichert (Keychain/Credential Store).  
 
 ---
 
-## 6) Erster Schnelltest
+## 5) Supabase Setup (nur für `projectnew` nötig)
 
-1) Wechsle in einen beliebigen Projektordner oder bleib in `se-tools`.  
-2) Führe den Push-Helfer aus (zeigt i. d. R. Projektinfos/Usage an):
+Hier unterscheidet sich die Plattform:  
+
+### 🔹 macOS (Keychain)
+```bash
+security add-generic-password -a "$USER" -s "SUPABASE_URL" -w "https://<your>.supabase.co"
+security add-generic-password -a "$USER" -s "SUPABASE_SERVICE_ROLE" -w "<SERVICE_ROLE_JWT>"
+```
+
+### 🔹 Linux (Secret Service, GNOME/KDE)
+```bash
+printf %s "https://<your>.supabase.co" | secret-tool store --label='se-tools' service SUPABASE_URL account "$USER"
+printf %s "<SERVICE_ROLE_JWT>"        | secret-tool store --label='se-tools' service SUPABASE_SERVICE_ROLE account "$USER"
+```
+
+### 🔹 Windows (PowerShell / Credential Manager)
+```powershell
+# URL
+$v='https://<your>.supabase.co'
+New-Item -ItemType Directory -Force $env:APPDATA\se-tools | Out-Null
+$sec=ConvertTo-SecureString $v -AsPlainText -Force
+$enc=$sec|ConvertFrom-SecureString
+Set-Content $env:APPDATA\se-tools\SUPABASE_URL.txt $enc
+
+# SERVICE_ROLE
+$v='<SERVICE_ROLE_JWT>'
+$sec=ConvertTo-SecureString $v -AsPlainText -Force
+$enc=$sec|ConvertFrom-SecureString
+Set-Content $env:APPDATA\se-tools\SUPABASE_SERVICE_ROLE.txt $enc
+```
+
+👉 Nur der **Admin** setzt diese Keys.  
+👉 **User** müssen sich nur mit ihrer E-Mail registrieren (im Frontend) und diese beim Ausführen von `projectnew` angeben.  
+
+---
+
+## 6) Erster Test
 
 ```bash
-pushrepo
+newproject testrepo
+deleterepo testrepo
+projectnew testprojekt   # mit Supabase-Anbindung
 ```
-
-Wenn eine **Usage/Info-Ausgabe** erscheint (oder du in einem Git-Repo bist und der Push-Flow startet), ist alles korrekt eingerichtet.
 
 ---
 
-## 7) Typischer Workflow (Beispiel)
+## 7) Typischer Workflow
 
 ```mermaid
 flowchart LR
 A[Developer] -->|newproject <name>| B[Repo lokal erstellen]
 B --> C[Remote Repo auf GitHub]
 C --> D[Erster Commit & Push]
-D --> E[Nutzung: pushrepo / merge-main / merge-test]
-E --> F[Repo verwalten: deleterepo]
+D --> E[Option: projectnew <name> → Supabase-Eintrag]
+E --> F[Nutzung: pushrepo / merge-main / merge-test]
+F --> G[Repo verwalten: deleterepo]
 ```
 
 ---
@@ -114,19 +135,20 @@ E --> F[Repo verwalten: deleterepo]
 
 | Problem | Ursache | Lösung |
 |---|---|---|
-| `command not found: projectnew` | Pfad zu `se-tools` nicht im `$PATH` | Pfad hinzufügen (Schritt 3), Terminal neu laden |
+| `command not found: projectnew` | Pfad zu `se-tools` nicht im `$PATH` | Pfad hinzufügen (Schritt 2), Terminal neu laden |
 | `Permission denied` | Skripte nicht ausführbar | `chmod +x *.sh` |
 | Auth-Fehler zu GitHub | Token fehlt/zu wenig Rechte | Token mit `repo`-Scope erstellen, `gh auth login` nutzen |
 | Push schlägt fehl | kein Git-Repo im aktuellen Ordner | `git init` oder ins Projektverzeichnis wechseln |
+| `.env-Datei fehlt` bei `projectnew` | Supabase-Keys nicht gesetzt | siehe Schritt 5 |
 
 ---
 
 ## 9) Update von se-tools
 
 ```bash
-cd /PFAD/zu/se-tools
-git pull
-chmod +x *.sh   # falls neue Skripte hinzugekommen sind
+cd se-tools
+git pull origin main
+chmod +x ./*
 ```
 
 > 💡 Empfehlung: `se-tools` als **Git-Submodule** oder als **globalen Tools-Ordner** verwalten, damit Teams konsistent dieselben Skripte nutzen.
@@ -137,7 +159,7 @@ chmod +x *.sh   # falls neue Skripte hinzugekommen sind
 
 - Lies **[Tools im Detail](02_Befehle)** für die komplette Befehlsreferenz:
   - `newproject` – erstellt lokales/remote Repo + Initialkonfiguration
-  - `projectnew` – wie `newproject`, zusätzlich mit Metadaten/Automatisierung
+  - `projectnew` – wie `newproject`, zusätzlich mit Supabase-Integration
   - `pushrepo` – commit & push in einem Rutsch
   - `merge-main` / `merge-test` – Merging-Utilities für Branch-Strategien
   - `deleterepo` – Repo/Ordner aufräumen/löschen (mit Sicherheitsabfrage)
