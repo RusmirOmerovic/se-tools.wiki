@@ -103,6 +103,7 @@ Set-Content $env:APPDATA\se-tools\SUPABASE_SERVICE_ROLE.txt $enc
 ```
 
 👉 Nur der **Admin** setzt diese Keys.  
+➡️ Das wird mit dem Befehl _**setup-supabase-secrets**_ durch ein Skript im Terminal abgefragt und plattformabhängig sicher gespeichert.
 👉 **User** müssen sich nur mit ihrer E-Mail registrieren (im Frontend) und diese beim Ausführen von `projectnew` angeben.  
 
 ---
