@@ -72,8 +72,11 @@ Damit ist die Verbindung hergestellt. Tokens musst du **nicht** mehr selbst verw
 ## 5) Supabase Setup (für `projectnew`)
 
 👉 Keine Secrets/Keys lokal mehr nötig.  
-Stattdessen meldet sich jeder **User mit seinen eigenen Login-Daten** (E-Mail + Passwort wie im Frontend) an.  
-Das Skript fragt diese beim Start automatisch ab und erstellt Projekte + Meilensteine via Edge Function.
+Stattdessen meldet sich jeder **User mit seinen eigenen Login-Daten** (E-Mail + Passwort wie im [Frontend](https://frontend-se-cyan.vercel.app)) an.  
+
+**## -> unbedingt zuerst im Frontend registrieren und den Verifizierungslink in der Mail bestätigen! **
+
+Das Skript fragt diese beim Start automatisch ab und erstellt Projekte + Meilensteine via (Supabase-) Edge Function.
 
 ---
 
