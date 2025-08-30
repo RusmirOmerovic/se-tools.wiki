@@ -74,7 +74,7 @@ Damit ist die Verbindung hergestellt. Tokens musst du **nicht** mehr selbst verw
 👉 Keine Secrets/Keys lokal mehr nötig.  
 Stattdessen meldet sich jeder **User mit seinen eigenen Login-Daten** (E-Mail + Passwort wie im [Frontend](https://frontend-se-cyan.vercel.app)) an.  
 
-**<span style="color: red;">-> unbedingt zuerst im Frontend registrieren und den Verifizierungslink in der Mail bestätigen!</span>**
+⚠️ **Unbedingt zuerst im Frontend registrieren und den Verifizierungslink in der Mail bestätigen!**
 
 Das Skript fragt diese beim Start automatisch ab und erstellt Projekte + Meilensteine via (Supabase-) Edge Function.
 
